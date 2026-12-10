@@ -1,67 +1,38 @@
-# Project Title
-MyToken Solidity Contract
+# Eth-Proof: MyToken
 
-## Simple Overview
-MyToken is a basic Solidity contract for creating a custom ERC20-like token. It allows users to mint and burn tokens, tracking the total supply and individual balances.
+![Solidity](https://img.shields.io/badge/Solidity-0.8.26-363636?logo=solidity&logoColor=white)
+![License: MIT](https://img.shields.io/badge/License-MIT-green)
 
-## Description
-MyToken is a smart contract written in Solidity, designed to create a custom token with specific functionalities. The contract has public variables to store the token's name, abbreviation, and total supply. It uses a mapping to keep track of each address's balance. The contract includes a mint function to create new tokens and add them to a specified address, and a burn function to destroy tokens from a specified address, reducing the total supply and the address's balance. The burn function includes a conditional check to ensure that the address has enough tokens to burn.
+A minimal token smart contract in Solidity that tracks a total supply and per-address balances, with `mint` and `burn` functions. It's a learning project that covers the core mechanics behind ERC-20 tokens.
 
-## Getting Started
+## Contract at a glance
 
-### Installing
+| Member | Type | What it does |
+| --- | --- | --- |
+| `tokenName` | `string public` | Token name (`"Sangam"`) |
+| `tokenAbbrv` | `string public` | Token symbol (`"Sam"`) |
+| `totalSupply` | `uint public` | Total tokens in existence, starts at 0 |
+| `balances` | `mapping(address => uint) public` | Balance of each address |
+| `mint(address, uint)` | function | Creates tokens: adds to `totalSupply` and to the address's balance |
+| `burn(address, uint)` | function | Destroys tokens, only if the address holds at least that many |
 
-* **How/where to download your program**
-  Clone the repository:
-  ```sh
-  git clone https://github.com/yourusername/MyToken.git
+## Try it in 2 minutes (Remix)
 
-##Navigate to the project directory:
-```sh
-cd MyToken
-```
+1. Open [Remix IDE](https://remix.ethereum.org) and create `myToken.sol` with the code from this repo.
+2. Compile with Solidity **0.8.26**.
+3. Deploy `MyToken` in the *Remix VM*.
+4. Call `mint(<your address>, 100)`, then read `balances(<your address>)` and `totalSupply`: both show 100.
+5. Call `burn(<your address>, 40)`: the balance and supply drop to 60. Burning more than the balance leaves both unchanged.
 
-##Executing program
-##How to run the program
-Ensure you have a Solidity development environment set up, such as Remix or Truffle.
+## Notes and next steps
 
-1. Compile the MyToken.sol contract.
+`mint` and `burn` are public on purpose so the contract is easy to test. A production token would restrict them to an owner, emit `Transfer` events and implement the full ERC-20 interface. Planned:
 
-2. Deploy the contract using a tool like Remix, Truffle, or directly through web3.js
-3. Now mint the token by copying the address in mint as shown, check the total supply has increased by 1000.
-
-![image](https://github.com/user-attachments/assets/4f3b6f85-5456-455a-ac13-d969748a81a7)
-
-4. Now burn those minted tokens by pasting the address in _address variable:
-   
-   ![image](https://github.com/user-attachments/assets/958f9962-ca09-43ed-a489-9bbab7e46fb0)
-
-##see the total suuply has changed from 1000 to 0 after burning the minted coin.
-
-
-## Help
-Insufficient Balance for Burn: Ensure that the address has enough tokens before calling the burn function.
-
-Compilation Errors: Ensure you are using Solidity version 0.8.26 as specified in the contract.
-
-```
-// For help with Solidity
-solc --help
-
-```
-
-## Authors
-
-Contributors names and contact info
-Sangam Suman
-Email: sangamsuman.ss@gmail.com
-GitHub: [@sangam-suman](https://github.com/sangam-Suman/)
-
+- [ ] `onlyOwner` access control on `mint`
+- [ ] `require` with an error message instead of a silent `if` in `burn`
+- [ ] `Transfer` events and `transfer` / `approve` / `transferFrom`
+- [ ] Hardhat or Foundry tests
 
 ## License
 
-This project is licensed under the [Sangam Suman] License - see the LICENSE.md file for details
-
-
-
-
+MIT
